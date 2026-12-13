@@ -79,7 +79,38 @@
     </form>
  <footer> <p align="center"> &copy;2026 Esther Flora | Personal CV website |</p>
     </footer>
+    
+<script>
+   
+   const form = document.querySelector("form");
+const sendButton = form.querySelector('input[type="submit"]');
+const fields = ["name", "email", "subject", "message"].map((id) =>
+  document.getElementById(id)
+);
 
-     
+function isFormComplete() {
+ 
+  return fields.every(
+    (field) => field.value.trim() !== "" && field.checkValidity()
+  );
+}
+
+function updateButton() {
+  sendButton.disabled = !isFormComplete();
+}
+
+form.addEventListener("input", updateButton);
+
+form.addEventListener("submit", (event) => {
+  if (!isFormComplete()) {
+    event.preventDefault();
+    alert("Please fill in all the details with a valid email address.");
+  }
+});
+
+window.addEventListener("pageshow", updateButton);
+updateButton();
+
+</script>    
 </body>
 </html>
