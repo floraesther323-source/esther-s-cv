@@ -79,7 +79,57 @@
     </form>
  <footer> <p align="center"> &copy;2026 Esther Flora | Personal CV website |</p>
     </footer>
-    
+    <script>
+        // Shows a message if Send is clicked while details are missing.
+const form = document.querySelector("form");
+const sendButton = form.querySelector('input[type="submit"]');
+const fields = [
+  ["name", "Name"],
+  ["email", "E-mail address"],
+  ["subject", "Message Subject"],
+  ["message", "Message"],
+].map(([id, label]) => ({ input: document.getElementById(id), label }));
+
+// Turn off the browser's own pop-ups so our message shows instead
+form.noValidate = true;
+
+const warning = document.createElement("p");
+warning.setAttribute("role", "alert");
+warning.style.color = "darkred";
+sendButton.before(warning);
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault(); // stay off the Formspree page
+
+  // trim() stops spaces-only answers from counting
+  const missing = fields.filter(
+    ({ input }) => input.value.trim() === "" || !input.checkValidity()
+  );
+
+  if (missing.length > 0) {
+    warning.textContent =
+      "Please fill in the details that are missing: " +
+      missing.map(({ label }) => label).join(", ");
+    missing[0].input.focus();
+    return;
+  }
+
+  // Open the visitor's email app with the message filled in
+  const [name, email, subject, message] = fields.map(({ input }) =>
+    input.value.trim()
+  );
+  const body = `${message}\n\nFrom: ${name}\nEmail: ${email}`;
+  window.location.href =
+    "mailto:floraesther323@gmail.com" +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+});
+
+// Clear the message once the person starts typing again
+form.addEventListener("input", () => {
+  warning.textContent = "";
+});
+    </script>
 
 </body>
 </html>
